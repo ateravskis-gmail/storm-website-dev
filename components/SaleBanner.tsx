@@ -23,15 +23,15 @@ export default function SaleBanner() {
     <>
       <div className="h-20" aria-hidden="true" />
       <section
-        aria-label="Black Friday sale"
+        aria-label="Cyber Week sale"
         className="relative bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 text-storm-dark"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
           <div className="flex flex-col items-center gap-2.5 lg:flex-row lg:justify-between">
             <p className="text-center text-sm sm:text-base font-semibold leading-snug lg:text-left">
-              <span className="font-bold uppercase tracking-[0.16em]">Black Friday</span>
+              <span className="font-bold uppercase tracking-[0.16em]">Cyber Week</span>
               <span className="mx-2 text-storm-dark/40">·</span>
-              50% off annual plans through November 30
+              50% off annual plans through December 6
               <span className="mx-2 text-storm-dark/40">·</span>
               Use code <span className="font-bold tracking-[0.08em]">{BLACK_FRIDAY_CODE}</span>
             </p>

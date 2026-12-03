@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react'
 
-/** 11:59:59pm Pacific on November 30, 2026. */
-export const BLACK_FRIDAY_SALE_ENDS_AT = new Date('2026-11-30T23:59:59-08:00')
+/** 11:59:59pm Pacific on December 6, 2026, the Sunday after Cyber Monday. */
+export const BLACK_FRIDAY_SALE_ENDS_AT = new Date('2026-12-06T23:59:59-08:00')
 
-export const BLACK_FRIDAY_CODE = 'BLACKFRIDAY'
+export const BLACK_FRIDAY_CODE = 'CYBER2026'
 
 export const SELECT_ANNUAL_EVENT = 'storm-select-annual'
 
