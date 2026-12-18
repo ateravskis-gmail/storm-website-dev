@@ -110,6 +110,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyMod
                     <li><strong>Form submissions:</strong> SWPPP data, project information, files, site documentation.</li>
                     <li><strong>Payment information:</strong> processed through third-party providers (e.g., Stripe). We do not store full payment card details.</li>
                     <li><strong>Support inquiries:</strong> messages, attachments, or troubleshooting logs.</li>
+                    <li><strong>Webinar registration:</strong> If you register for a Storm live webinar, you submit your information on Zoom’s registration page. Zoom sends confirmation and reminder emails and provides the join link. Storm does not collect those registration details on this website.</li>
                   </ul>
 
                   <h4 className="text-base font-semibold text-gray-900 mt-6 mb-3">1.2 Information Collected Automatically</h4>
@@ -147,7 +148,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyMod
                   <h3 className="text-lg font-semibold text-gray-900 mt-8 mb-4">3. How We Share Information</h3>
                   <p className="text-gray-700 mb-4">We may share information with:</p>
                   <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-2">
-                    <li><strong>Service providers:</strong> hosting platforms, analytics tools, cloud storage, email delivery services, payment processors</li>
+                    <li><strong>Service providers:</strong> hosting platforms, analytics tools, cloud storage, email delivery services, payment processors, and Zoom for live webinar registration, confirmation emails, reminder emails, and meeting access</li>
                     <li><strong>Your organization/account owner:</strong> if you are added to an organizational account</li>
                     <li><strong>Legal authorities:</strong> when required by law or to protect Storm&apos;s rights, security, and users</li>
                     <li><strong>Business transfers:</strong> in the event of a merger, acquisition, or asset sale</li>

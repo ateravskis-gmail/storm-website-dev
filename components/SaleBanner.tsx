@@ -14,14 +14,14 @@ const countdownUnits: Array<{ key: keyof SaleTimeLeft; label: string }> = [
   { key: 'seconds', label: 'Sec' },
 ]
 
-export default function SaleBanner() {
+export default function SaleBanner({ withNavSpacer = true }: { withNavSpacer?: boolean }) {
   const { saleActive, timeLeft, clockReady } = useBlackFridaySale()
 
   if (!saleActive) return null
 
   return (
     <>
-      <div className="h-20" aria-hidden="true" />
+      {withNavSpacer ? <div className="h-20" aria-hidden="true" /> : null}
       <section
         aria-label="Cyber Week sale"
         className="relative bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 text-storm-dark"

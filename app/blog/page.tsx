@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import PageBanners from '@/components/PageBanners'
 import { formatPostDate, getAllPosts, getVimeoThumbnail } from '@/lib/blog-posts'
 
 export default function BlogPage() {
@@ -13,8 +14,9 @@ export default function BlogPage() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-storm-light via-white to-storm-light">
       <Navbar forceScrolled />
+      <PageBanners reserveNav />
 
-      <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-12 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

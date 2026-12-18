@@ -38,3 +38,5 @@ next-env.d.ts
 # logo source files (copied to public/)
 Storm Logo*.png
 
+.env*
+!.env.example

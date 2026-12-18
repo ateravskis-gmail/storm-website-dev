@@ -57,6 +57,7 @@ export default function Navbar({ forceScrolled = false }: NavbarProps) {
               {/* Temporarily hidden: <a href="/#how-it-works" className={`${linkColor} transition-colors`}>How It Works</a> */}
               <a href="/#testimonials" className={`${linkColor} transition-colors`}>Testimonials</a>
               <a href="/#pricing" className={`${linkColor} transition-colors`}>Pricing</a>
+              <Link href="/events" className={`${linkColor} transition-colors`}>Events</Link>
               <Link href="/blog" className={`${linkColor} transition-colors`}>Blog</Link>
               <a 
                 href={siteConfig.appLoginUrl}
@@ -122,6 +123,9 @@ export default function Navbar({ forceScrolled = false }: NavbarProps) {
             <a href="/#pricing" className={`${linkColor} transition-colors`}>
               Pricing
             </a>
+            <Link href="/events" className={`${linkColor} transition-colors`}>
+              Events
+            </Link>
             <Link href="/blog" className={`${linkColor} transition-colors`}>
               Blog
             </Link>
@@ -165,6 +169,7 @@ export default function Navbar({ forceScrolled = false }: NavbarProps) {
               {/* Temporarily hidden: <a href="/#how-it-works" className="block text-gray-700 hover:text-storm-primary">How It Works</a> */}
               <a href="/#testimonials" className="block text-gray-700 hover:text-storm-primary">Testimonials</a>
               <a href="/#pricing" className="block text-gray-700 hover:text-storm-primary">Pricing</a>
+              <Link href="/events" className="block text-gray-700 hover:text-storm-primary">Events</Link>
               <Link href="/blog" className="block text-gray-700 hover:text-storm-primary">Blog</Link>
               <a 
                 href={siteConfig.appLoginUrl}
