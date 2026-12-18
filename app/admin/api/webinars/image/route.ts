@@ -7,7 +7,7 @@ import { uploadEventImage } from '@/lib/events-blob'
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
-const MAX = 5 * 1024 * 1024
+const MAX = 4 * 1024 * 1024
 
 function jsonError(error: unknown) {
   if (error instanceof EventsError || error instanceof AdminError) {
@@ -32,10 +32,14 @@ function imageType(data: Buffer) {
 export async function POST(request: NextRequest) {
   try {
     requireAdminRequest(request)
+    const length = Number(request.headers.get('content-length'))
+    if (Number.isFinite(length) && length > MAX + 65536) {
+      throw new EventsError(413, 'That image is too large to upload. Please try a smaller file.')
+    }
     const form = await request.formData()
     const file = form.get('file')
     if (!file || typeof file === 'string' || file.size < 1 || file.size > MAX) {
-      throw new EventsError(400, 'Choose a PNG, JPEG, or WebP image smaller than 5 MB.')
+      throw new EventsError(400, 'Choose a PNG, JPEG, or WebP image smaller than 4 MB.')
     }
     const data = Buffer.from(await file.arrayBuffer())
     const type = imageType(data)

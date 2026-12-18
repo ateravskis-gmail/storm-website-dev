@@ -79,4 +79,14 @@ export async function middleware(request: NextRequest) {
   })
 }
 
-export const config = { matcher: ['/docs/:path*', '/admin', '/admin/:path*'] }
+export const config = {
+  matcher: [
+    '/docs/:path*',
+    '/admin',
+    '/admin/login',
+    '/admin/auth',
+    '/admin/logout',
+    '/admin/events',
+    '/admin/events/:path*',
+  ],
+}

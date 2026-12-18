@@ -4,6 +4,7 @@ import { FormEvent, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { Webinar, WebinarStatus } from '@/lib/events'
 import { toPacificInputValue } from '@/lib/events'
+import { prepareFeaturedImage } from '@/lib/prepare-event-image'
 
 type EventFormProps = {
   webinar?: Webinar
@@ -61,11 +62,19 @@ export default function EventForm({ webinar }: EventFormProps) {
     setUploading(true)
     setError(null)
     try {
+      const prepared = await prepareFeaturedImage(file)
       const body = new FormData()
-      body.set('file', file)
+      body.set('file', prepared)
       const response = await fetch('/admin/api/webinars/image', { method: 'POST', body })
-      const data = (await response.json()) as { url?: string; error?: string }
-      if (!response.ok || !data.url) throw new Error(data.error || 'The image could not be uploaded.')
+      const data = (await response.json().catch(() => ({}))) as { url?: string; error?: string }
+      if (!response.ok || !data.url) {
+        throw new Error(
+          data.error ||
+            (response.status === 413
+              ? 'That image is too large to upload. Please try a smaller file.'
+              : 'The image could not be uploaded.')
+        )
+      }
       update('featuredImageUrl', data.url)
     } catch (uploadError) {
       setError(uploadError instanceof Error ? uploadError.message : 'The image could not be uploaded.')
@@ -208,7 +217,7 @@ export default function EventForm({ webinar }: EventFormProps) {
           }}
           className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-full file:border-0 file:bg-storm-primary file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-blue-600"
         />
-        <p className="mt-2 text-sm text-slate-500">PNG, JPEG, or WebP up to 5 MB.</p>
+        <p className="mt-2 text-sm text-slate-500">PNG, JPEG, or WebP. Large photos are resized before upload.</p>
       </div>
 
       <div>
